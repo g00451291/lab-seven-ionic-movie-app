@@ -1,20 +1,57 @@
+<!-- Header section at the top of the app -->
 <ion-header [translucent]="true">
   <ion-toolbar>
+    <!-- App title -->
     <ion-title>
-      Blank
+      Movie App
     </ion-title>
   </ion-toolbar>
 </ion-header>
 
+<!-- Main content area -->
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+  <!-- Old list layout (commented out) -->
+  <!--
+  <ul>
+    Loop through movies array
+    @for(movie of movies;track movie){
+      <li>
+        Display movie poster
+        <img src={{movie.Poster}}>
+
+        Display movie title
+        <p>{{movie.Title}}</p>
+
+        Display movie year
+        <p>{{movie.Year}}</p>
+      </li>
+    }
+  </ul>
+  -->
+
+  <!-- New card layout for each movie -->
+  <!-- Loop through movies array -->
+  @for(movie of movies;track movie){
+
+  <!-- Card container for each movie -->
+  <ion-card>
+
+    <!-- Movie poster image -->
+    <img alt="Movie Poster" src={{movie.Poster}} />
+
+    <!-- Card header with movie info -->
+    <ion-card-header>
+
+      <!-- Movie title -->
+      <ion-card-title>{{movie.Title}}</ion-card-title>
+
+      <!-- Movie release year -->
+      <ion-card-subtitle>{{movie.Year}}</ion-card-subtitle>
+
+    </ion-card-header>
+
+  </ion-card>
+  }
+
 </ion-content>
